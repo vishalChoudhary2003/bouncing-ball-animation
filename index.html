@@ -148,88 +148,83 @@
     }
 
     @keyframes bounce {
-      0%, 24%, 44%, 60%, 100% {
+      0% {
+        left: 8%;
         transform: translateY(0);
       }
 
       12% {
-        transform: translateY(-230px);
-      }
-
-      34% {
-        transform: translateY(-155px);
-      }
-
-      52% {
-        transform: translateY(-95px);
-      }
-
-      0% {
-        left: 8%;
-      }
-
-      12% {
         left: 25%;
+        transform: translateY(-230px);
       }
 
       24% {
         left: 42%;
+        transform: translateY(0);
       }
 
       34% {
         left: 55%;
+        transform: translateY(-155px);
       }
 
       44% {
         left: 68%;
+        transform: translateY(0);
       }
 
       52% {
         left: 78%;
+        transform: translateY(-95px);
       }
 
       60%, 100% {
         left: calc(100% - var(--ball-size) - 12px);
+        transform: translateY(0);
       }
     }
 
     @keyframes shadow {
       0% {
         left: calc(8% + var(--shadow-offset));
-      }
-
-      12% {
-        left: 25%;
-      }
-
-      24% {
-        left: 42%;
-      }
-
-      34% {
-        left: 55%;
-      }
-
-      44% {
-        left: 68%;
-      }
-
-      52% {
-        left: 78%;
-      }
-
-      60%, 100% {
-        left: calc(100% - var(--ball-size) - 5px);
-      }
-
-      0%, 24%, 44%, 60%, 100% {
         transform: scaleX(1);
         opacity: .28;
       }
 
-      12%, 34%, 52% {
+      12% {
+        left: 25%;
         transform: scaleX(.55);
         opacity: .12;
+      }
+
+      24% {
+        left: 42%;
+        transform: scaleX(1);
+        opacity: .28;
+      }
+
+      34% {
+        left: 55%;
+        transform: scaleX(.55);
+        opacity: .12;
+      }
+
+      44% {
+        left: 68%;
+        transform: scaleX(1);
+        opacity: .28;
+      }
+
+      52% {
+        left: 78%;
+        transform: scaleX(.55);
+        opacity: .12;
+      }
+
+      60%, 100% {
+        left: calc(100% - var(--ball-size) - 5px);
+        transform: scaleX(1);
+        opacity: .28;
       }
     }
 
