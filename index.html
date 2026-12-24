@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bouncing Ball | CSS Animation</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ball-size: 62px;
+      --shadow-offset: 7px;
+    }
 
     body {
       min-height: 100vh;
@@ -53,20 +62,36 @@
       transition: transform .2s, background .2s;
     }
 
-    .control:hover { transform: translateY(-2px); background: #fde047; }
-    #start:focus-visible + .control { outline: 3px solid white; outline-offset: 4px; }
-    .stop-text { display: none; }
-    #start:checked + .control .start-text { display: none; }
-    #start:checked + .control .stop-text { display: inline; }
+    .control:hover {
+      transform: translateY(-2px);
+      background: #fde047;
+    }
+
+    #start:focus-visible + .control {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    .stop-text {
+      display: none;
+    }
+
+    #start:checked + .control .start-text {
+      display: none;
+    }
+
+    #start:checked + .control .stop-text {
+      display: inline;
+    }
 
     .playground {
       position: relative;
       height: 390px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.18);
+      border: 1px solid rgba(255, 255, 255, .18);
       border-radius: 22px;
       background: linear-gradient(180deg, #dff5ff 0%, #9edcf7 75%, #75bce0 100%);
-      box-shadow: 0 22px 60px rgba(0,0,0,.3);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .3);
     }
 
     .sun {
@@ -77,7 +102,7 @@
       height: 66px;
       border-radius: 50%;
       background: #fff3a3;
-      box-shadow: 0 0 35px rgba(255,243,163,.8);
+      box-shadow: 0 0 35px rgba(255, 243, 163, .8);
     }
 
     .ground {
@@ -86,8 +111,8 @@
       bottom: 0;
       left: 0;
       height: 42px;
-      background: linear-gradient(#31865d, #17613f);
       border-top: 5px solid #145536;
+      background: linear-gradient(#31865d, #17613f);
     }
 
     .ball {
@@ -95,23 +120,22 @@
       z-index: 2;
       bottom: 42px;
       left: 8%;
-      width: 62px;
+      width: var(--ball-size);
       aspect-ratio: 1;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #ffb0a8, #ef4444 48%, #991b1b);
-      box-shadow: inset -8px -10px 14px rgba(80,0,0,.25), 0 8px 12px rgba(0,0,0,.2);
-      transform: translate(0, 0);
+      box-shadow: inset -8px -10px 14px rgba(80, 0, 0, .25), 0 8px 12px rgba(0, 0, 0, .2);
     }
 
     .shadow {
       position: absolute;
       z-index: 1;
       bottom: 25px;
-      left: calc(8% + 7px);
+      left: calc(8% + var(--shadow-offset));
       width: 48px;
       height: 10px;
       border-radius: 50%;
-      background: rgba(0,0,0,.25);
+      background: rgba(0, 0, 0, .25);
       filter: blur(4px);
     }
 
@@ -124,32 +148,105 @@
     }
 
     @keyframes bounce {
-      0%   { transform: translate(0, 0); }
-      12%  { transform: translate(90px, -230px); }
-      24%  { transform: translate(180px, 0); }
-      34%  { transform: translate(250px, -155px); }
-      44%  { transform: translate(320px, 0); }
-      52%  { transform: translate(375px, -95px); }
-      60%  { transform: translate(430px, 0); }
-      100% { transform: translate(430px, 0); }
+      0%, 24%, 44%, 60%, 100% {
+        transform: translateY(0);
+      }
+
+      12% {
+        transform: translateY(-230px);
+      }
+
+      34% {
+        transform: translateY(-155px);
+      }
+
+      52% {
+        transform: translateY(-95px);
+      }
+
+      0% {
+        left: 8%;
+      }
+
+      12% {
+        left: 25%;
+      }
+
+      24% {
+        left: 42%;
+      }
+
+      34% {
+        left: 55%;
+      }
+
+      44% {
+        left: 68%;
+      }
+
+      52% {
+        left: 78%;
+      }
+
+      60%, 100% {
+        left: calc(100% - var(--ball-size) - 12px);
+      }
     }
 
     @keyframes shadow {
-      0%, 24%, 44%, 60%, 100% { transform: scaleX(1); opacity: .28; }
-      12%, 34%, 52% { transform: scaleX(.55); opacity: .12; }
+      0% {
+        left: calc(8% + var(--shadow-offset));
+      }
+
+      12% {
+        left: 25%;
+      }
+
+      24% {
+        left: 42%;
+      }
+
+      34% {
+        left: 55%;
+      }
+
+      44% {
+        left: 68%;
+      }
+
+      52% {
+        left: 78%;
+      }
+
+      60%, 100% {
+        left: calc(100% - var(--ball-size) - 5px);
+      }
+
+      0%, 24%, 44%, 60%, 100% {
+        transform: scaleX(1);
+        opacity: .28;
+      }
+
+      12%, 34%, 52% {
+        transform: scaleX(.55);
+        opacity: .12;
+      }
     }
 
     @media (max-width: 600px) {
-      .playground { height: 320px; }
-      .ball { width: 48px; }
-      @keyframes bounce {
-        0% { transform: translate(0, 0); }
-        12% { transform: translate(45px, -190px); }
-        24% { transform: translate(90px, 0); }
-        34% { transform: translate(130px, -125px); }
-        44% { transform: translate(170px, 0); }
-        52% { transform: translate(205px, -75px); }
-        60%, 100% { transform: translate(240px, 0); }
+      :root {
+        --ball-size: 48px;
+      }
+
+      .playground {
+        height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #start:checked ~ .playground .ball,
+      #start:checked ~ .playground .shadow {
+        animation-duration: 6s;
       }
     }
   </style>
